@@ -1,0 +1,637 @@
+<!DOCTYPE html>
+<html lang="id" class="scroll-smooth">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Koperasi Merah Putih — Fokus Sektor Riil & Pemberdayaan Warga</title>
+    <!-- Tailwind CSS CDN -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- Google Fonts: Inter -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    fontFamily: {
+                        sans: ['Inter', 'sans-serif'],
+                    },
+                    colors: {
+                        merah: {
+                            DEFAULT: '#B91C1C',
+                            light: '#DC2626',
+                            dark: '#7F1D1D',
+                            soft: '#FEF2F2',
+                        },
+                        emas: {
+                            DEFAULT: '#D97706',
+                            light: '#FEF3C7',
+                            dark: '#B45309',
+                        }
+                    }
+                }
+            }
+        }
+    </script>
+    <style>
+        /* Animasi Halus untuk FAQ Accordion */
+        .accordion-content {
+            max-height: 0;
+            overflow: hidden;
+            transition: max-height 0.35s ease-out, opacity 0.3s ease-out;
+            opacity: 0;
+        }
+        .accordion-item.active .accordion-content {
+            max-height: 300px;
+            opacity: 1;
+        }
+        .accordion-item.active .accordion-icon {
+            transform: rotate(180deg);
+        }
+    </style>
+</head>
+<body class="bg-slate-50 text-slate-800 font-sans antialiased overflow-x-hidden">
+
+    <!-- ==================== 1. NAVBAR RESPONSIF ==================== -->
+    <header id="navbar" class="sticky top-0 z-50 w-full bg-white/95 backdrop-blur-md border-b border-slate-200 transition-shadow duration-300">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="flex items-center justify-between h-20">
+                <!-- Logo Koperasi Merah Putih -->
+                <a href="#beranda" class="flex items-center gap-3 group">
+                    <div class="w-11 h-11 rounded-xl bg-gradient-to-br from-merah-light to-merah-dark flex items-center justify-center shadow-md shadow-merah/20 group-hover:scale-105 transition-transform">
+                        <svg class="w-7 h-7 text-white" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                            <path d="M12 2L2 7l10 5 10-5-10-5z" fill="#D97706" fill-opacity="0.3"/>
+                            <path d="M2 17l10 5 10-5"/>
+                            <path d="M2 12l10 5 10-5"/>
+                            <circle cx="12" cy="12" r="2.2" fill="#ffffff"/>
+                        </svg>
+                    </div>
+                    <div class="leading-tight">
+                        <span class="block text-lg font-extrabold tracking-tight text-slate-900">
+                            KOPERASI <span class="text-merah">MERAH PUTIH</span>
+                        </span>
+                        <span class="block text-[10px] sm:text-[11px] font-bold uppercase tracking-widest text-emas-dark">
+                            Sektor Riil • Tanpa Simpan Pinjam
+                        </span>
+                    </div>
+                </a>
+
+                <!-- Menu Navigasi Desktop -->
+                <nav class="hidden lg:flex items-center gap-7 text-sm font-semibold text-slate-600">
+                    <a href="#beranda" class="hover:text-merah transition-colors">Beranda</a>
+                    <a href="#unit-usaha" class="hover:text-merah transition-colors">Unit Usaha</a>
+                    <a href="#katalog" class="hover:text-merah transition-colors">Katalog</a>
+                    <a href="#keunggulan" class="hover:text-merah transition-colors">Keunggulan</a>
+                    <a href="#faq" class="hover:text-merah transition-colors">FAQ</a>
+                    <a href="#gabung" class="hover:text-merah transition-colors">Gabung</a>
+                </nav>
+
+                <!-- CTA & Tombol Hamburger Mobile -->
+                <div class="flex items-center gap-3">
+                    <a href="#gabung" class="hidden sm:inline-flex items-center justify-center px-5 py-2.5 text-sm font-bold text-white bg-merah hover:bg-merah-dark rounded-xl shadow-md shadow-merah/25 transition-all">
+                        Daftar Mitra
+                    </a>
+                    <button id="mobile-menu-btn" aria-label="Buka Menu" class="lg:hidden p-2.5 rounded-xl text-slate-700 hover:bg-slate-100 focus:outline-none focus:ring-2 focus:ring-merah">
+                        <svg id="menu-icon-open" class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 6h16M4 12h16M4 18h16"></path>
+                        </svg>
+                        <svg id="menu-icon-close" class="w-6 h-6 hidden" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 18L18 6M6 6l12 12"></path>
+                        </svg>
+                    </button>
+                </div>
+            </div>
+        </div>
+
+        <!-- Dropdown Menu Mobile -->
+        <div id="mobile-menu" class="hidden lg:hidden bg-white border-t border-slate-100 px-4 pt-2 pb-6 space-y-2 shadow-lg">
+            <a href="#beranda" class="mobile-link block px-4 py-3 rounded-xl text-base font-semibold text-slate-700 hover:bg-merah-soft hover:text-merah">Beranda</a>
+            <a href="#unit-usaha" class="mobile-link block px-4 py-3 rounded-xl text-base font-semibold text-slate-700 hover:bg-merah-soft hover:text-merah">Unit Usaha</a>
+            <a href="#katalog" class="mobile-link block px-4 py-3 rounded-xl text-base font-semibold text-slate-700 hover:bg-merah-soft hover:text-merah">Katalog</a>
+            <a href="#keunggulan" class="mobile-link block px-4 py-3 rounded-xl text-base font-semibold text-slate-700 hover:bg-merah-soft hover:text-merah">Keunggulan</a>
+            <a href="#faq" class="mobile-link block px-4 py-3 rounded-xl text-base font-semibold text-slate-700 hover:bg-merah-soft hover:text-merah">FAQ</a>
+            <a href="#gabung" class="mobile-link block px-4 py-3 rounded-xl text-base font-semibold text-slate-700 hover:bg-merah-soft hover:text-merah">Gabung</a>
+            <a href="#gabung" class="mobile-link block text-center mt-3 px-4 py-3 rounded-xl text-base font-bold text-white bg-merah hover:bg-merah-dark">Daftar Mitra UMKM</a>
+        </div>
+    </header>
+
+    <main>
+        <!-- ==================== 2. HERO SECTION ==================== -->
+        <section id="beranda" class="relative overflow-hidden bg-gradient-to-br from-white via-red-50/50 to-slate-100 pt-12 pb-20 lg:pt-20 lg:pb-24">
+            <div class="absolute top-0 right-0 -mr-24 -mt-24 w-96 h-96 rounded-full bg-merah/5 blur-3xl pointer-events-none"></div>
+            <div class="absolute bottom-0 left-0 -ml-24 -mb-24 w-80 h-80 rounded-full bg-emas/10 blur-3xl pointer-events-none"></div>
+
+            <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
+                <div class="grid grid-cols-1 lg:grid-cols-12 gap-12 items-center">
+                    <!-- Kolom Kiri -->
+                    <div class="lg:col-span-7 space-y-6 text-center lg:text-left">
+                        <!-- Lencana Tegas -->
+                        <div class="inline-flex items-center gap-2 px-4 py-2 rounded-full bg-merah text-white text-xs sm:text-sm font-extrabold tracking-wide shadow-md shadow-merah/20">
+                            <span class="w-2.5 h-2.5 rounded-full bg-amber-300 animate-pulse"></span>
+                            Fokus Sektor Riil — Tanpa Simpan Pinjam
+                        </div>
+
+                        <h1 class="text-3xl sm:text-5xl lg:text-6xl font-extrabold text-slate-900 leading-tight tracking-tight">
+                            Kemandirian Ekonomi Warga Lewat <span class="text-merah">Sembako Murah</span> & Produk Lokal
+                        </h1>
+
+                        <p class="text-base sm:text-lg text-slate-600 max-w-2xl mx-auto lg:mx-0 leading-relaxed">
+                            Koperasi Merah Putih adalah koperasi produsen dan konsumen yang murni bergerak di <strong>sektor riil</strong>: penyediaan bahan pokok terjangkau, distribusi hasil tani, serta pemasaran produk UMKM anggota.
+                        </p>
+
+                        <div class="flex flex-col sm:flex-row items-center justify-center lg:justify-start gap-4 pt-2">
+                            <a href="#katalog" class="w-full sm:w-auto px-8 py-4 rounded-xl bg-merah hover:bg-merah-dark text-white font-bold text-base shadow-lg shadow-merah/30 hover:-translate-y-0.5 transition-all text-center">
+                                Lihat Katalog Produk
+                            </a>
+                            <a href="#unit-usaha" class="w-full sm:w-auto px-8 py-4 rounded-xl bg-white hover:bg-slate-50 text-slate-800 border-2 border-slate-200 hover:border-merah/40 font-bold text-base transition-all text-center">
+                                Jelajahi Unit Usaha
+                            </a>
+                        </div>
+                    </div>
+
+                    <!-- Kolom Kanan: Kartu Komitmen Sektor Riil -->
+                    <div class="lg:col-span-5">
+                        <div class="bg-gradient-to-br from-slate-900 via-slate-800 to-slate-900 rounded-3xl p-8 text-white shadow-2xl border-2 border-emas/40 relative overflow-hidden">
+                            <div class="absolute -right-8 -top-8 w-36 h-36 rounded-full border-8 border-merah/20"></div>
+                            <div class="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-emas/20 border border-emas/40 text-amber-300 text-xs font-bold uppercase tracking-wider mb-5">
+                                Komitmen Kami
+                            </div>
+                            <h3 class="text-2xl font-extrabold mb-3 leading-snug">
+                                Murni Perdagangan & Pemberdayaan Warga
+                            </h3>
+                            <p class="text-slate-300 text-sm mb-6 leading-relaxed">
+                                Kami menegaskan bahwa Koperasi Merah Putih <strong class="text-white underline decoration-merah-light">TIDAK MELAYANI SIMPAN PINJAM</strong> dalam bentuk apa pun. Seluruh operasional difokuskan pada barang nyata dan manfaat langsung bagi warga.
+                            </p>
+                            <div class="space-y-3 text-sm">
+                                <div class="flex items-center gap-3 bg-white/5 rounded-xl p-3 border border-white/10">
+                                    <span class="text-emerald-400 font-bold">✓</span>
+                                    <span>Pasokan sembako harga grosir & transparan</span>
+                                </div>
+                                <div class="flex items-center gap-3 bg-white/5 rounded-xl p-3 border border-white/10">
+                                    <span class="text-emerald-400 font-bold">✓</span>
+                                    <span>Penyerapan hasil bumi langsung dari petani</span>
+                                </div>
+                                <div class="flex items-center gap-3 bg-white/5 rounded-xl p-3 border border-white/10">
+                                    <span class="text-red-400 font-bold">✕</span>
+                                    <span>Tidak menghimpun dana/tabungan & tanpa pinjaman</span>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- ==================== 3. UNIT USAHA UTAMA ==================== -->
+        <section id="unit-usaha" class="py-20 bg-white border-t border-slate-200/70">
+            <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+                <div class="text-center max-w-3xl mx-auto mb-16">
+                    <span class="text-merah font-bold text-sm uppercase tracking-widest">Unit Usaha Utama</span>
+                    <h2 class="mt-2 text-3xl sm:text-4xl font-extrabold text-slate-900">Empat Pilar Sektor Riil Koperasi</h2>
+                    <p class="mt-4 text-slate-600 text-base sm:text-lg">
+                        Seluruh kegiatan usaha kami berfokus pada perputaran barang, pangan lokal, dan layanan distribusi nyata tanpa aktivitas simpan pinjam.
+                    </p>
+                </div>
+
+                <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6">
+                    <!-- Unit 1 -->
+                    <div class="group bg-slate-50 hover:bg-white rounded-3xl p-7 border border-slate-200 shadow-sm hover:shadow-xl hover:-translate-y-1.5 hover:border-merah/40 transition-all duration-300">
+                        <div class="w-14 h-14 rounded-2xl bg-merah-soft text-merah flex items-center justify-center mb-6 group-hover:bg-merah group-hover:text-white transition-colors">
+                            <svg class="w-7 h-7" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M3 3h2l.4 2M7 13h10l4-8H5.4M7 13L5.4 5M7 13l-2.293 2.293c-.63.63-.184 1.707.707 1.707H17m0 0a2 2 0 100 4 2 2 0 000-4zm-8 2a2 2 0 11-4 0 2 2 0 014 0z"></path>
+                            </svg>
+                        </div>
+                        <h3 class="text-xl font-bold text-slate-900 mb-2">Gerai Sembako & Kebutuhan Pokok</h3>
+                        <p class="text-sm text-slate-600 leading-relaxed">
+                            Menyediakan beras, minyak goreng, gula, telur, dan kebutuhan rumah tangga dengan harga terjangkau dan stok terjaga.
+                        </p>
+                    </div>
+
+                    <!-- Unit 2 -->
+                    <div class="group bg-slate-50 hover:bg-white rounded-3xl p-7 border border-slate-200 shadow-sm hover:shadow-xl hover:-translate-y-1.5 hover:border-merah/40 transition-all duration-300">
+                        <div class="w-14 h-14 rounded-2xl bg-emas-light text-emas-dark flex items-center justify-center mb-6 group-hover:bg-emas group-hover:text-white transition-colors">
+                            <svg class="w-7 h-7" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 3v1m0 16v1m9-9h-1M4 12H3m15.364 6.364l-.707-.707M6.343 6.343l-.707-.707m12.728 0l-.707.707M6.343 17.657l-.707.707M16 12a4 4 0 11-8 0 4 4 0 018 0z"></path>
+                            </svg>
+                        </div>
+                        <h3 class="text-xl font-bold text-slate-900 mb-2">Penyaluran Hasil Tani & Pangan Lokal</h3>
+                        <p class="text-sm text-slate-600 leading-relaxed">
+                            Menyerap langsung hasil panen petani lokal seperti beras, sayur segar, rempah, dan buah agar harga adil di tingkat produsen.
+                        </p>
+                    </div>
+
+                    <!-- Unit 3 -->
+                    <div class="group bg-slate-50 hover:bg-white rounded-3xl p-7 border border-slate-200 shadow-sm hover:shadow-xl hover:-translate-y-1.5 hover:border-merah/40 transition-all duration-300">
+                        <div class="w-14 h-14 rounded-2xl bg-merah-soft text-merah flex items-center justify-center mb-6 group-hover:bg-merah group-hover:text-white transition-colors">
+                            <svg class="w-7 h-7" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M16 11V7a4 4 0 00-8 0v4M5 9h14l1 12H4L5 9z"></path>
+                            </svg>
+                        </div>
+                        <h3 class="text-xl font-bold text-slate-900 mb-2">Pemasaran Produk UMKM Anggota</h3>
+                        <p class="text-sm text-slate-600 leading-relaxed">
+                            Etalase khusus dan promosi bersama bagi produk olahan makanan, kerajinan, serta kebutuhan harian karya warga lokal.
+                        </p>
+                    </div>
+
+                    <!-- Unit 4 -->
+                    <div class="group bg-slate-50 hover:bg-white rounded-3xl p-7 border border-slate-200 shadow-sm hover:shadow-xl hover:-translate-y-1.5 hover:border-merah/40 transition-all duration-300">
+                        <div class="w-14 h-14 rounded-2xl bg-slate-200 text-slate-800 flex items-center justify-center mb-6 group-hover:bg-slate-800 group-hover:text-white transition-colors">
+                            <svg class="w-7 h-7" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M8 7h12m0 0l-4-4m4 4l-4 4m0 6H4m0 0l4 4m-4-4l4-4"></path>
+                            </svg>
+                        </div>
+                        <h3 class="text-xl font-bold text-slate-900 mb-2">Distribusi & Logistik Warga</h3>
+                        <p class="text-sm text-slate-600 leading-relaxed">
+                            Layanan pengiriman sembako rutin ke warung anggota, rumah tangga, maupun pasokan kebutuhan acara komunitas secara tepat waktu.
+                        </p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- ==================== 4. KATALOG / ETALASE PRODUK INTERAKTIF ==================== -->
+        <section id="katalog" class="py-20 bg-slate-50 border-t border-slate-200/70">
+            <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+                <div class="text-center max-w-3xl mx-auto mb-10">
+                    <span class="text-merah font-bold text-sm uppercase tracking-widest">Etalase Koperasi</span>
+                    <h2 class="mt-2 text-3xl sm:text-4xl font-extrabold text-slate-900">Katalog Produk Sektor Riil</h2>
+                    <p class="mt-3 text-slate-600">
+                        Pilih kategori di bawah ini dan pesan langsung kebutuhan Anda melalui WhatsApp resmi Koperasi Merah Putih.
+                    </p>
+                </div>
+
+                <!-- Filter Kategori -->
+                <div class="flex flex-wrap justify-center gap-2.5 sm:gap-3 mb-10" id="filter-container">
+                    <button data-filter="Semua" class="filter-btn px-5 py-2.5 rounded-full text-sm font-bold bg-merah text-white shadow-md transition-all">
+                        Semua
+                    </button>
+                    <button data-filter="Sembako" class="filter-btn px-5 py-2.5 rounded-full text-sm font-bold bg-white text-slate-700 border border-slate-200 hover:border-merah/50 transition-all">
+                        Sembako
+                    </button>
+                    <button data-filter="Hasil Bumi" class="filter-btn px-5 py-2.5 rounded-full text-sm font-bold bg-white text-slate-700 border border-slate-200 hover:border-merah/50 transition-all">
+                        Hasil Bumi
+                    </button>
+                    <button data-filter="Produk UMKM" class="filter-btn px-5 py-2.5 rounded-full text-sm font-bold bg-white text-slate-700 border border-slate-200 hover:border-merah/50 transition-all">
+                        Produk UMKM
+                    </button>
+                </div>
+
+                <!-- Grid Produk -->
+                <div id="product-grid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6">
+                    <!-- Di-render secara dinamis oleh JavaScript -->
+                </div>
+            </div>
+        </section>
+
+        <!-- ==================== 5. KEUNGGULAN & TRANSPARANSI ==================== -->
+        <section id="keunggulan" class="py-20 bg-white border-t border-slate-200/70">
+            <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+                <div class="grid grid-cols-1 lg:grid-cols-12 gap-12 items-center">
+                    <!-- Kolom Kiri: Banner Tegas -->
+                    <div class="lg:col-span-5 bg-gradient-to-br from-merah to-merah-dark rounded-3xl p-8 sm:p-10 text-white shadow-xl">
+                        <div class="w-12 h-12 rounded-2xl bg-white/15 flex items-center justify-center mb-6">
+                            <svg class="w-7 h-7 text-amber-300" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 9v2m0 4h.01m-6.938 4h13.856c1.54 0 2.502-1.667 1.732-3L13.732 4c-.77-1.333-2.694-1.333-3.464 0L3.34 16c-.77 1.333.192 3 1.732 3z"></path>
+                            </svg>
+                        </div>
+                        <h3 class="text-2xl sm:text-3xl font-extrabold mb-4">Penegasan Kebijakan Resmi</h3>
+                        <p class="text-red-100 leading-relaxed mb-6">
+                            Koperasi Merah Putih <strong>murni bergerak di sektor riil</strong> (perdagangan barang, penyaluran hasil bumi, dan pemasaran UMKM). Kami <strong>TIDAK menghimpun dana/simpanan masyarakat</strong> dan <strong>TIDAK menyalurkan pinjaman uang</strong> dalam bentuk apa pun.
+                        </p>
+                        <div class="p-4 rounded-2xl bg-black/20 border border-white/15 text-xs sm:text-sm text-amber-200 font-semibold">
+                            Hati-hati terhadap penipuan yang mengatasnamakan Koperasi Merah Putih dengan menawarkan produk simpan pinjam atau investasi dana.
+                        </div>
+                    </div>
+
+                    <!-- Kolom Kanan: Poin Keunggulan -->
+                    <div class="lg:col-span-7 space-y-6">
+                        <div>
+                            <span class="text-merah font-bold text-sm uppercase tracking-widest">Keunggulan & Transparansi</span>
+                            <h2 class="mt-2 text-3xl sm:text-4xl font-extrabold text-slate-900">Mengapa Warga Memilih Kami?</h2>
+                        </div>
+
+                        <div class="grid grid-cols-1 sm:grid-cols-2 gap-5">
+                            <div class="p-6 rounded-2xl bg-slate-50 border border-slate-200">
+                                <h4 class="font-bold text-slate-900 text-lg mb-2">Harga Jujur & Bersaing</h4>
+                                <p class="text-sm text-slate-600 leading-relaxed">Rantai pasok dipangkas langsung dari produsen dan petani agar warga mendapatkan harga terbaik setiap hari.</p>
+                            </div>
+                            <div class="p-6 rounded-2xl bg-slate-50 border border-slate-200">
+                                <h4 class="font-bold text-slate-900 text-lg mb-2">Transparansi Penjualan</h4>
+                                <p class="text-sm text-slate-600 leading-relaxed">Laporan keluar-masuk barang dan kegiatan usaha dicatat secara terbuka untuk evaluasi bersama warga anggota.</p>
+                            </div>
+                            <div class="p-6 rounded-2xl bg-slate-50 border border-slate-200">
+                                <h4 class="font-bold text-slate-900 text-lg mb-2">Prioritas Produk Lokal</h4>
+                                <p class="text-sm text-slate-600 leading-relaxed">Mendukung penuh kemandirian petani dan pelaku UMKM setempat agar perputaran ekonomi tetap berada di lingkungan warga.</p>
+                            </div>
+                            <div class="p-6 rounded-2xl bg-slate-50 border border-slate-200">
+                                <h4 class="font-bold text-slate-900 text-lg mb-2">Bebas Risiko Simpan Pinjam</h4>
+                                <p class="text-sm text-slate-600 leading-relaxed">Fokus 100% pada transaksi jual beli barang nyata sehingga aman, jelas manfaatnya, dan bebas dari beban utang.</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- ==================== 6. FAQ INTERAKTIF (ACCORDION) ==================== -->
+        <section id="faq" class="py-20 bg-slate-50 border-t border-slate-200/70">
+            <div class="max-w-3xl mx-auto px-4 sm:px-6 lg:px-8">
+                <div class="text-center mb-12">
+                    <span class="text-merah font-bold text-sm uppercase tracking-widest">Tanya Jawab</span>
+                    <h2 class="mt-2 text-3xl sm:text-4xl font-extrabold text-slate-900">Pertanyaan yang Sering Diajukan</h2>
+                </div>
+
+                <div class="space-y-4">
+                    <!-- FAQ Utama: Simpan Pinjam -->
+                    <div class="accordion-item active bg-white rounded-2xl border-2 border-merah/30 shadow-sm overflow-hidden">
+                        <button class="accordion-btn w-full px-6 py-4 text-left flex justify-between items-center font-bold text-merah">
+                            <span>Apakah Koperasi Merah Putih melayani simpan pinjam?</span>
+                            <svg class="accordion-icon w-5 h-5 text-merah transition-transform duration-300 shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 9l-7 7-7-7"></path>
+                            </svg>
+                        </button>
+                        <div class="accordion-content px-6 text-sm text-slate-700 leading-relaxed">
+                            <p class="pb-5"><strong>TIDAK.</strong> Koperasi Merah Putih secara tegas <strong>tidak melayani simpan pinjam</strong>, tidak menghimpun dana/tabungan, dan tidak menyalurkan pinjaman uang. Seluruh kegiatan kami murni bergerak di sektor riil seperti gerai sembako, penyaluran hasil tani, pemasaran produk UMKM, dan distribusi warga.</p>
+                        </div>
+                    </div>
+
+                    <div class="accordion-item bg-white rounded-2xl border border-slate-200 overflow-hidden">
+                        <button class="accordion-btn w-full px-6 py-4 text-left flex justify-between items-center font-bold text-slate-900 hover:text-merah transition-colors">
+                            <span>Bagaimana cara memesan sembako atau produk di katalog?</span>
+                            <svg class="accordion-icon w-5 h-5 text-merah transition-transform duration-300 shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 9l-7 7-7-7"></path>
+                            </svg>
+                        </button>
+                        <div class="accordion-content px-6 text-sm text-slate-600 leading-relaxed">
+                            <p class="pb-5">Cukup pilih produk pada bagian Katalog di atas lalu klik tombol <strong>Pesan via WhatsApp</strong>. Anda akan langsung terhubung dengan admin gerai untuk konfirmasi stok dan jadwal pengantaran atau pengambilan.</p>
+                        </div>
+                    </div>
+
+                    <div class="accordion-item bg-white rounded-2xl border border-slate-200 overflow-hidden">
+                        <button class="accordion-btn w-full px-6 py-4 text-left flex justify-between items-center font-bold text-slate-900 hover:text-merah transition-colors">
+                            <span>Apakah pelaku UMKM lokal bisa menitipkan produknya di gerai?</span>
+                            <svg class="accordion-icon w-5 h-5 text-merah transition-transform duration-300 shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 9l-7 7-7-7"></path>
+                            </svg>
+                        </button>
+                        <div class="accordion-content px-6 text-sm text-slate-600 leading-relaxed">
+                            <p class="pb-5">Tentu bisa! Kami sangat terbuka bagi petani, pengrajin, dan pelaku UMKM warga untuk memasarkan produk unggulannya. Silakan isi formulir pendaftaran mitra di bawah ini.</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- ==================== 7. FORMULIR PENDAFTARAN ANGGOTA / MITRA UMKM ==================== -->
+        <section id="gabung" class="py-20 bg-gradient-to-br from-slate-900 via-slate-800 to-merah-dark text-white">
+            <div class="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8">
+                <div class="text-center mb-10">
+                    <span class="text-amber-300 font-bold text-sm uppercase tracking-widest">Bergabung Bersama Kami</span>
+                    <h2 class="mt-2 text-3xl sm:text-4xl font-extrabold">Daftar Anggota & Mitra UMKM</h2>
+                    <p class="mt-3 text-slate-300 max-w-2xl mx-auto">
+                        Mari perkuat ekonomi warga melalui distribusi pangan, gerai sembako, dan pemasaran produk lokal. (Tanpa layanan simpan pinjam).
+                    </p>
+                </div>
+
+                <div class="bg-white text-slate-800 rounded-3xl p-6 sm:p-10 shadow-2xl">
+                    <!-- Notifikasi Sukses -->
+                    <div id="form-success" class="hidden mb-6 p-5 rounded-2xl bg-emerald-50 border border-emerald-200 text-emerald-800 flex items-start gap-3">
+                        <svg class="w-6 h-6 text-emerald-600 shrink-0 mt-0.5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 12l2 2 4-4m6 2a9 9 0 11-18 0 9 9 0 0118 0z"></path>
+                        </svg>
+                        <div>
+                            <h4 class="font-bold text-base">Pendaftaran Berhasil Terkirim!</h4>
+                            <p class="text-sm mt-1">Terima kasih telah mendaftar sebagai anggota/mitra sektor riil Koperasi Merah Putih. Tim kami akan segera menghubungi Anda via WhatsApp.</p>
+                        </div>
+                    </div>
+
+                    <form id="mitra-form" class="space-y-5" novalidate>
+                        <div class="grid grid-cols-1 sm:grid-cols-2 gap-5">
+                            <div>
+                                <label for="nama" class="block text-sm font-bold text-slate-700 mb-1.5">Nama Lengkap *</label>
+                                <input id="nama" type="text" placeholder="Contoh: Budi Santoso" class="w-full px-4 py-3 rounded-xl border border-slate-300 focus:border-merah focus:ring-2 focus:ring-merah/20 outline-none transition">
+                                <p class="error-msg hidden text-xs text-merah mt-1 font-medium">Nama lengkap wajib diisi (minimal 3 karakter).</p>
+                            </div>
+                            <div>
+                                <label for="telepon" class="block text-sm font-bold text-slate-700 mb-1.5">Nomor WhatsApp Aktif *</label>
+                                <input id="telepon" type="tel" placeholder="0812xxxxxxxx" class="w-full px-4 py-3 rounded-xl border border-slate-300 focus:border-merah focus:ring-2 focus:ring-merah/20 outline-none transition">
+                                <p class="error-msg hidden text-xs text-merah mt-1 font-medium">Nomor WhatsApp wajib diisi dengan benar.</p>
+                            </div>
+                        </div>
+
+                        <div class="grid grid-cols-1 sm:grid-cols-2 gap-5">
+                            <div>
+                                <label for="peran" class="block text-sm font-bold text-slate-700 mb-1.5">Jenis Kemitraan *</label>
+                                <select id="peran" class="w-full px-4 py-3 rounded-xl border border-slate-300 focus:border-merah focus:ring-2 focus:ring-merah/20 outline-none bg-white transition">
+                                    <option value="Anggota Konsumen Sembako">Anggota Konsumen Sembako</option>
+                                    <option value="Mitra UMKM / Titip Produk">Mitra UMKM / Titip Produk</option>
+                                    <option value="Pemasok / Petani Lokal">Pemasok / Petani Lokal</option>
+                                    <option value="Mitra Distribusi & Logistik">Mitra Distribusi & Logistik</option>
+                                </select>
+                            </div>
+                            <div>
+                                <label for="usaha" class="block text-sm font-bold text-slate-700 mb-1.5">Nama Usaha / Komoditas (Opsional)</label>
+                                <input id="usaha" type="text" placeholder="Contoh: Keripik Singkong / Warung Bu Ani" class="w-full px-4 py-3 rounded-xl border border-slate-300 focus:border-merah focus:ring-2 focus:ring-merah/20 outline-none transition">
+                            </div>
+                        </div>
+
+                        <div>
+                            <label for="alamat" class="block text-sm font-bold text-slate-700 mb-1.5">Alamat Domisili / Lokasi Usaha *</label>
+                            <textarea id="alamat" rows="3" placeholder="RT/RW, Kelurahan, Kecamatan, Kota" class="w-full px-4 py-3 rounded-xl border border-slate-300 focus:border-merah focus:ring-2 focus:ring-merah/20 outline-none transition"></textarea>
+                            <p class="error-msg hidden text-xs text-merah mt-1 font-medium">Alamat wajib diisi.</p>
+                        </div>
+
+                        <button type="submit" class="w-full py-4 rounded-xl bg-merah hover:bg-merah-dark text-white font-bold text-base shadow-lg shadow-merah/30 transition-all">
+                            Kirim Pendaftaran Mitra / Anggota
+                        </button>
+                    </form>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <!-- ==================== 8. FOOTER LENGKAP ==================== -->
+    <footer class="bg-slate-950 text-slate-300 pt-16 pb-8">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-10 pb-12 border-b border-slate-800">
+                <!-- Profil -->
+                <div class="space-y-4">
+                    <div class="flex items-center gap-3">
+                        <div class="w-10 h-10 rounded-xl bg-merah flex items-center justify-center">
+                            <svg class="w-6 h-6 text-white" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                                <path d="M12 2L2 7l10 5 10-5-10-5z"/>
+                                <path d="M2 17l10 5 10-5"/>
+                                <path d="M2 12l10 5 10-5"/>
+                            </svg>
+                        </div>
+                        <span class="text-lg font-extrabold text-white">KOPERASI <span class="text-red-500">MERAH PUTIH</span></span>
+                    </div>
+                    <p class="text-sm text-slate-400 leading-relaxed">
+                        Koperasi Produsen & Konsumen yang fokus pada sektor riil, sembako murah, hasil tani, dan produk UMKM warga. <strong class="text-slate-200">Tidak melayani simpan pinjam.</strong>
+                    </p>
+                </div>
+
+                <!-- Navigasi -->
+                <div>
+                    <h4 class="text-white font-bold mb-4">Navigasi</h4>
+                    <ul class="space-y-2.5 text-sm">
+                        <li><a href="#beranda" class="hover:text-red-400 transition-colors">Beranda</a></li>
+                        <li><a href="#unit-usaha" class="hover:text-red-400 transition-colors">Unit Usaha</a></li>
+                        <li><a href="#katalog" class="hover:text-red-400 transition-colors">Katalog Produk</a></li>
+                        <li><a href="#keunggulan" class="hover:text-red-400 transition-colors">Keunggulan</a></li>
+                        <li><a href="#faq" class="hover:text-red-400 transition-colors">FAQ</a></li>
+                    </ul>
+                </div>
+
+                <!-- Jam Operasional -->
+                <div>
+                    <h4 class="text-white font-bold mb-4">Catatan Operasional</h4>
+                    <ul class="space-y-2.5 text-sm text-slate-400">
+                        <li class="flex justify-between"><span>Senin - Sabtu</span> <span class="text-white">07.30 - 17.00 WIB</span></li>
+                        <li class="flex justify-between"><span>Minggu</span> <span class="text-white">08.00 - 13.00 WIB</span></li>
+                        <li class="pt-2 text-xs text-amber-400">Khusus layanan barang & distribusi sektor riil.</li>
+                    </ul>
+                </div>
+
+                <!-- Kontak -->
+                <div>
+                    <h4 class="text-white font-bold mb-4">Kontak & Alamat</h4>
+                    <ul class="space-y-2.5 text-sm text-slate-400">
+                        <li>Jl. Merdeka No. 45, Indonesia</li>
+                        <li>WhatsApp: 0812-3456-7890</li>
+                        <li>Email: halo@koperasimerahputih.id</li>
+                    </ul>
+                </div>
+            </div>
+
+            <div class="pt-8 text-center text-xs sm:text-sm text-slate-500">
+                &copy; 2026 <strong class="text-white">Koperasi Merah Putih</strong> — Fokus Sektor Riil (Tanpa Simpan Pinjam).
+            </div>
+        </div>
+    </footer>
+
+    <!-- ==================== JAVASCRIPT INTERAKTIF ==================== -->
+    <script>
+        // 1. Mobile Menu Hamburger
+        const mobileMenuBtn = document.getElementById('mobile-menu-btn');
+        const mobileMenu = document.getElementById('mobile-menu');
+        const iconOpen = document.getElementById('menu-icon-open');
+        const iconClose = document.getElementById('menu-icon-close');
+
+        mobileMenuBtn.addEventListener('click', () => {
+            mobileMenu.classList.toggle('hidden');
+            iconOpen.classList.toggle('hidden');
+            iconClose.classList.toggle('hidden');
+        });
+
+        document.querySelectorAll('.mobile-link').forEach(link => {
+            link.addEventListener('click', () => {
+                mobileMenu.classList.add('hidden');
+                iconOpen.classList.remove('hidden');
+                iconClose.classList.add('hidden');
+            });
+        });
+
+        // 2. Data & Filter Katalog Produk + Pesan WhatsApp
+        const waNumber = '6281234567890'; // Ganti dengan nomor WhatsApp resmi koperasi
+        const products = [
+            { nama: 'Beras Premium Lokal 5 kg', kategori: 'Sembako', harga: 'Rp 72.000', ket: 'Pulen & langsung dari penggilingan petani', icon: '🍚' },
+            { nama: 'Minyak Goreng Kemasan 2 L', kategori: 'Sembako', harga: 'Rp 36.000', ket: 'Kualitas jernih, harga anggota', icon: '🛢️' },
+            { nama: 'Gula Pasir Kristal 1 kg', kategori: 'Sembako', harga: 'Rp 17.500', ket: 'Bersih dan higienis untuk harian', icon: '🧂' },
+            { nama: 'Telur Ayam Negeri 1 kg', kategori: 'Sembako', harga: 'Rp 28.000', ket: 'Segar langsung dari peternak lokal', icon: '🥚' },
+            { nama: 'Paket Sayur Segar Harian', kategori: 'Hasil Bumi', harga: 'Rp 20.000', ket: 'Isi bayam, kangkung, tomat, & cabai', icon: '🥬' },
+            { nama: 'Bawang Merah Brebes 500 gr', kategori: 'Hasil Bumi', harga: 'Rp 21.000', ket: 'Kering pilihan & aroma kuat', icon: '🧅' },
+            { nama: 'Keripik Pisang Renyah 250 gr', kategori: 'Produk UMKM', harga: 'Rp 15.000', ket: 'Olahan UMKM warga, varian manis/gurih', icon: '🍌' },
+            { nama: 'Kopi Bubuk Robusta 200 gr', kategori: 'Produk UMKM', harga: 'Rp 25.000', ket: 'Sangrai tradisional tanpa campuran', icon: '☕' },
+        ];
+
+        const productGrid = document.getElementById('product-grid');
+        const filterBtns = document.querySelectorAll('.filter-btn');
+
+        function renderProducts(filter = 'Semua') {
+            productGrid.innerHTML = '';
+            const filtered = filter === 'Semua' ? products : products.filter(p => p.kategori === filter);
+
+            filtered.forEach(item => {
+                const pesanText = encodeURIComponent(`Halo Koperasi Merah Putih, saya ingin memesan:\n- Produk: ${item.nama}\n- Harga: ${item.harga}\nMohon info stok dan pengiriman. Terima kasih.`);
+                const waUrl = `https://wa.me/${waNumber}?text=${pesanText}`;
+
+                const card = document.createElement('div');
+                card.className = 'bg-white rounded-3xl p-6 border border-slate-200 shadow-sm hover:shadow-lg hover:border-merah/30 transition-all flex flex-col justify-between';
+                card.innerHTML = `
+                    <div>
+                        <div class="flex items-center justify-between mb-4">
+                            <span class="w-12 h-12 rounded-2xl bg-slate-100 flex items-center justify-center text-2xl">${item.icon}</span>
+                            <span class="px-3 py-1 rounded-full text-xs font-bold bg-merah-soft text-merah">${item.kategori}</span>
+                        </div>
+                        <h3 class="text-lg font-bold text-slate-900 mb-1">${item.nama}</h3>
+                        <p class="text-xs text-slate-500 leading-relaxed mb-4">${item.ket}</p>
+                    </div>
+                    <div>
+                        <p class="text-xl font-extrabold text-slate-900 mb-4">${item.harga}</p>
+                        <a href="${waUrl}" target="_blank" rel="noopener noreferrer" class="w-full inline-flex items-center justify-center gap-2 py-2.5 px-4 rounded-xl bg-emerald-600 hover:bg-emerald-700 text-white text-sm font-bold transition-colors shadow-sm">
+                            <span>Pesan via WhatsApp</span>
+                        </a>
+                    </div>
+                `;
+                productGrid.appendChild(card);
+            });
+        }
+
+        filterBtns.forEach(btn => {
+            btn.addEventListener('click', () => {
+                filterBtns.forEach(b => {
+                    b.className = 'filter-btn px-5 py-2.5 rounded-full text-sm font-bold bg-white text-slate-700 border border-slate-200 hover:border-merah/50 transition-all';
+                });
+                btn.className = 'filter-btn px-5 py-2.5 rounded-full text-sm font-bold bg-merah text-white shadow-md transition-all';
+                renderProducts(btn.getAttribute('data-filter'));
+            });
+        });
+
+        renderProducts('Semua');
+
+        // 3. FAQ Accordion
+        document.querySelectorAll('.accordion-btn').forEach(btn => {
+            btn.addEventListener('click', () => {
+                btn.parentElement.classList.toggle('active');
+            });
+        });
+
+        // 4. Validasi Formulir Pendaftaran Anggota / Mitra UMKM
+        const form = document.getElementById('mitra-form');
+        const formSuccess = document.getElementById('form-success');
+
+        form.addEventListener('submit', (e) => {
+            e.preventDefault();
+            let valid = true;
+
+            const checks = [
+                { id: 'nama', fn: v => v.trim().length >= 3 },
+                { id: 'telepon', fn: v => v.trim().length >= 9 },
+                { id: 'alamat', fn: v => v.trim().length >= 5 }
+            ];
+
+            checks.forEach(item => {
+                const el = document.getElementById(item.id);
+                const err = el.nextElementSibling;
+                if (!item.fn(el.value)) {
+                    err.classList.remove('hidden');
+                    el.classList.add('border-merah');
+                    valid = false;
+                } else {
+                    err.classList.add('hidden');
+                    el.classList.remove('border-merah');
+                }
+            });
+
+            if (valid) {
+                formSuccess.classList.remove('hidden');
+                form.reset();
+                formSuccess.scrollIntoView({ behavior: 'smooth', block: 'center' });
+            }
+        });
+    </script>
+</body>
+</html>
